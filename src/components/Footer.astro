@@ -1,5 +1,9 @@
 ---
-import IconChevronUp from './icons/IconChevronUp.astro'
+import IconChevronUp from '@/components/icons/IconChevronUp.astro'
+import { getLangFromUrl, useTranslations } from '@/i18n/utils'
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
 ---
 
 <footer class="footer">
@@ -7,14 +11,14 @@ import IconChevronUp from './icons/IconChevronUp.astro'
     <div class="footer-content">
       <div class="footer-copyright">
         <p>
-          &copy; <span id="current-year"></span> Abraham Galue. Todos los derechos
-          reservados.
+          &copy; <span id="current-year"></span>
+          {t('name')}. {t('footer.desc')}
         </p>
       </div>
       <div class="footer-back-to-top">
         <a href="#top" class="back-to-top">
           <IconChevronUp />
-          <span>Volver arriba</span>
+          <span>{t('footer.goTop')}</span>
         </a>
       </div>
     </div>

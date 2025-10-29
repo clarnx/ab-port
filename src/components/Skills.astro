@@ -2,36 +2,43 @@
 import IconPage from '@/components/icons/IconPage.astro'
 import IconServer from '@/components/icons/IconServer.astro'
 import SkillCard from '@/components/SkillCard.astro'
-import IconBranch from './icons/IconBranch.astro'
-import IconTool from './icons/IconTool.astro'
+import IconBranch from '@/components/icons/IconBranch.astro'
+import IconTool from '@/components/icons/IconTool.astro'
+import { getLangFromUrl, useTranslations } from '@/i18n/utils'
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
 ---
 
 <section class="skills">
   <div class="container">
     <div class="skills-grid">
-      <SkillCard title="Frontend" desc="HTML, CSS, JavaScript, TypeScript">
+      <SkillCard
+        title={t('skill.frontend.title')}
+        desc={t('skill.frontend.desc')}
+      >
         <IconPage />
       </SkillCard>
 
       <SkillCard
-        title="Herramientas"
-        desc="Git, Github, Docker, CI/CD"
+        title={t('skill.tools.title')}
+        desc={t('skill.tools.desc')}
         color="orange"
       >
         <IconTool />
       </SkillCard>
 
       <SkillCard
-        title="Backend"
-        desc="Node.js, Express, MongoDB, Turso"
+        title={t('skill.backend.title')}
+        desc={t('skill.backend.desc')}
         color="green"
       >
         <IconServer />
       </SkillCard>
 
       <SkillCard
-        title="Frameworks"
-        desc="React, Next.js, Astro, Expo"
+        title={t('skill.frameworks.title')}
+        desc={t('skill.frameworks.desc')}
         color="purple"
       >
         <IconBranch />

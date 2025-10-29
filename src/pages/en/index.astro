@@ -1,0 +1,186 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Header from '@/components/Header.astro'
+import MobileMenu from '@/components/MobileMenu.astro'
+import Hero from '@/components/Hero.astro'
+import Skills from '@/components/Skills.astro'
+import Projects from '@/components/Projects.astro'
+import About from '@/components/About.astro'
+import Contact from '@/components/Contact.astro'
+import Footer from '@/components/Footer.astro'
+---
+
+<Layout title="Abraham Galue | Web Developer">
+  <Header />
+
+  <MobileMenu />
+
+  <Hero />
+
+  <Skills />
+
+  <Projects />
+
+  <About />
+
+  <Contact />
+
+  <Footer />
+</Layout>
+
+<script src="../../scripts/index.ts"></script>
+
+<style is:global>
+  /* Iconos SVG */
+  .icon {
+    display: inline-block;
+    fill: none;
+    height: 1.25rem;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    stroke: currentColor;
+    vertical-align: middle;
+    width: 1.25rem;
+  }
+
+  .icon-sm {
+    height: 1rem;
+    width: 1rem;
+  }
+
+  .icon-lg {
+    height: 1.5rem;
+    width: 1.5rem;
+  }
+
+  .icon-xl {
+    height: 2rem;
+    width: 2rem;
+  }
+
+  /* Utilidades */
+  .container {
+    margin: 0 auto;
+    max-width: var(--container-width);
+    padding: 0 1rem;
+    width: 100%;
+  }
+
+  @media screen and (width >= 640px) {
+    .container {
+      padding: 0 1.5rem;
+    }
+  }
+
+  .text-primary {
+    color: var(--primary);
+  }
+
+  .text-accent {
+    color: var(--accent);
+  }
+
+  .badge {
+    background-color: var(--gray-100);
+    border-radius: var(--border-radius-full);
+    border: 1px solid var(--gray-200);
+    color: var(--gray-700);
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .section-header {
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+
+  .section-header h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    margin: 0.5rem 0 1rem;
+  }
+
+  @media screen and (width >= 768px) {
+    .section-header h2 {
+      font-size: 2.25rem;
+    }
+  }
+
+  .section-header p {
+    color: var(--gray-600);
+    font-size: 0.875rem;
+    margin: 0 auto;
+    max-width: 600px;
+  }
+
+  @media screen and (width >= 768px) {
+    .section-header p {
+      font-size: 1rem;
+    }
+  }
+
+  .feature {
+    display: flex;
+    gap: 1rem;
+    text-align: left;
+  }
+
+  .feature-icon {
+    align-items: center;
+    background-color: rgba(37, 99, 235, 0.1);
+    border-radius: var(--border-radius-full);
+    color: var(--primary);
+    display: flex;
+    flex-shrink: 0;
+    height: 2.5rem;
+    justify-content: center;
+    width: 2.5rem;
+  }
+
+  .feature-text h4 {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .feature-text p {
+    color: var(--gray-400);
+    font-size: 0.875rem;
+  }
+
+  .logo {
+    align-items: center;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .logo-text {
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  @media screen and (width >= 768px) {
+    .logo-text {
+      font-size: 1.125rem;
+    }
+  }
+
+  /* Animaciones */
+  .animate-element {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  .animate-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>

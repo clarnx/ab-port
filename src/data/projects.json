@@ -66,7 +66,7 @@
     },
     {
       "title": "Metacritic App",
-      "description": "Aplicación que muestra tarjetas de Pokémon con sus estadísticas.",
+      "description": "Aplicación móvil que muestra información de Metacritic.",
       "tags": ["React Native", "Expo", "Mobile"],
       "demoUrl": "",
       "githubUrl": "https://github.com/abrahamgalue/react-native-metacritic-app",
@@ -114,7 +114,7 @@
     },
     {
       "title": "Live Chat",
-      "description": "Aplicación que muestra tarjetas de Pokémon con sus estadísticas.",
+      "description": "Chat en línea que te permite interactuar con otras personas en tiempo real.",
       "tags": ["Node.js", "Express.js", "WebSockets"],
       "demoUrl": "",
       "githubUrl": "https://github.com/abrahamgalue/nodejs-course/tree/main/clase-6",

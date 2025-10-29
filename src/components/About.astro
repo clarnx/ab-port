@@ -1,31 +1,25 @@
 ---
 import { Image } from 'astro:assets'
 import aboutMeImg from '@/images/about-me.jpg'
+import { getLangFromUrl, useTranslations } from '@/i18n/utils'
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
 ---
 
 <section id="about" class="about">
   <div class="container">
     <div class="about-content">
       <div class="about-image">
-        <Image src={aboutMeImg} alt="Abraham Galue" />
+        <Image src={aboutMeImg} alt={t('name')} />
       </div>
       <div class="about-text">
         <div>
-          <div class="badge">Sobre mí</div>
+          <div class="badge">{t('about.badge')}</div>
         </div>
-        <h2>Desarrollador de Software Apasionado</h2>
-        <p>
-          Desde pequeño me apasiona la programación. Inicié con Java creando
-          Mods de Minecraft, luego aprendí JavaScript de forma autodidacta y más
-          tarde estudié Ingeniería Informática en la Universidad Privada Dr.
-          Rafael Belloso Chacín.
-        </p>
-        <p>
-          Hoy tengo más de 4 años de experiencia desarrollando soluciones
-          digitales funcionales y atractivas. Disfruto aprender constantemente,
-          compartir conocimientos y transformar ideas en experiencias que
-          generen impacto.
-        </p>
+        <h2>{t('about.title')}</h2>
+        <p>{t('about.desc.p1')}</p>
+        <p>{t('about.desc.p2')}</p>
       </div>
     </div>
   </div>
@@ -116,7 +110,7 @@ import aboutMeImg from '@/images/about-me.jpg'
 
   @media screen and (width >= 768px) {
     .about-text h2 {
-      font-size: 2.25rem;
+      font-size: 2.05rem;
     }
   }
 

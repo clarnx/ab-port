@@ -1,17 +1,26 @@
+---
+import LanguagePicker from '@/components/LanguagePicker.astro'
+import { getLangFromUrl, useTranslations } from '@/i18n/utils'
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
+---
+
 <header class="header">
   <div class="container">
     <div class="header-content">
       <div class="logo">
-        <span class="logo-text">Abraham Galue</span>
+        <span class="logo-text">{t('name')}</span>
       </div>
       <nav class="nav-desktop">
         <ul>
-          <li><a href="#top">Inicio</a></li>
-          <li><a href="#projects">Proyectos</a></li>
-          <li><a href="#about">Sobre mí</a></li>
-          <li><a href="#contact">Contacto</a></li>
+          <li><a href="#top">{t('nav.home')}</a></li>
+          <li><a href="#projects">{t('nav.projects')}</a></li>
+          <li><a href="#about">{t('nav.about')}</a></li>
+          <li><a href="#contact">{t('nav.contact')}</a></li>
         </ul>
       </nav>
+			<LanguagePicker />
       <div class="header-actions">
         <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
           <svg class="icon" viewBox="0 0 24 24">

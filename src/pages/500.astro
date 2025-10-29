@@ -1,13 +1,19 @@
 ---
-import Layout from '../layouts/Layout.astro'
+import Layout from '@/layouts/Layout.astro'
+import { getLangFromUrl, useTranslations } from '@/i18n/utils'
+import { getRelativeLocaleUrl } from 'astro:i18n'
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
+const backHomeURL = getRelativeLocaleUrl(lang, '')
 ---
 
-<Layout title="Error del servidor | Abraham Galue">
+<Layout title={`${t('500.title')} | Abraham Galue`}>
   <main>
     <div>
-      <h1>Algo salió mal</h1>
-      <p>Ocurrió un error interno del servidor.</p>
-      <a href="/" class="btn btn-primary">Volver al inicio</a>
+      <h1>{t('500.title')}</h1>
+      <p>{t('500.desc')}</p>
+      <a href={backHomeURL} class="btn btn-primary">{t('nav.backToHome')}</a>
     </div>
   </main>
 </Layout>

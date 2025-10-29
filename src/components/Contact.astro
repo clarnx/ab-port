@@ -4,56 +4,57 @@ import IconMail from '@/components/icons/IconMail.astro'
 import IconSocialGithub from '@/components/icons/IconSocialGithub.astro'
 import IconSocialLinkedin from '@/components/icons/IconSocialLinkedin.astro'
 import IconSocialX from '@/components/icons/IconSocialX.astro'
+import { getLangFromUrl, useTranslations } from '@/i18n/utils'
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
 ---
 
 <section id="contact" class="contact">
   <div class="container">
     <div class="section-header">
-      <div class="badge">Contacto</div>
-      <h2>¡Hablemos!</h2>
-      <p>
-        ¿Tienes un proyecto en mente? Estoy disponible para nuevas oportunidades
-        y colaboraciones.
-      </p>
+      <div class="badge">{t('contact.badge')}</div>
+      <h2>{t('contact.title')}</h2>
+      <p>{t('contact.desc')}</p>
     </div>
     <div class="contact-content">
       <div class="contact-form-container">
         <div class="contact-form">
-          <h3>Envíame un mensaje</h3>
+          <h3>{t('contact.form.title')}</h3>
           <form name="contact" method="POST" data-netlify="true">
             <div class="form-group">
-              <label for="name">Nombre</label>
+              <label for="name">{t('contact.form.name')}</label>
               <input
                 autocomplete="given-name"
                 id="name"
                 name="name"
-                placeholder="Tu nombre"
+                placeholder={t('contact.form.name-input.placeholder')}
                 required
                 type="text"
               />
             </div>
             <div class="form-group">
-              <label for="email">Email</label>
+              <label for="email">{t('contact.form.email')}</label>
               <input
                 autocomplete="email"
                 id="email"
                 name="email"
-                placeholder="tu@email.com"
+                placeholder={t('contact.form.email-input.placeholder')}
                 required
                 type="email"
               />
             </div>
             <div class="form-group">
-              <label for="message">Mensaje</label>
+              <label for="message">{t('contact.form.message')}</label>
               <textarea
                 id="message"
                 name="message"
-                placeholder="Cuéntame sobre tu proyecto..."
+                placeholder={t('contact.form.message-input.placeholder')}
                 required
                 rows="4"></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-full"
-              >Enviar mensaje</button
+              >{t('contact.form.sendForm')}</button
             >
           </form>
         </div>
@@ -64,10 +65,10 @@ import IconSocialX from '@/components/icons/IconSocialX.astro'
             <IconMail />
           </div>
           <div class="contact-text">
-            <h4>Email</h4>
+            <h4>{t('contact.email')}</h4>
             <p>abrahamgaluecontacto@gmail.com</p>
             <a href="mailto:abrahamgaluecontacto@gmail.com" class="contact-link"
-              >Enviar email</a
+              >{t('contact.sendEmail')}</a
             >
           </div>
         </div>
@@ -76,19 +77,21 @@ import IconSocialX from '@/components/icons/IconSocialX.astro'
             <IconPhone />
           </div>
           <div class="contact-text">
-            <h4>Teléfono</h4>
+            <h4>{t('contact.phone')}</h4>
             <p>+58 (412) 286-2882</p>
-            <a href="tel:+584122862882" class="contact-link">Llamar ahora</a>
+            <a href="tel:+584122862882" class="contact-link"
+              >{t('contact.callPhone')}</a
+            >
           </div>
         </div>
         <div class="social-media">
-          <h4>Sígueme en redes sociales</h4>
+          <h4>{t('contact.social-media.title')}</h4>
           <div class="social-icons">
             <a
               href="https://github.com/abrahamgalue"
               target="_blank"
               class="social-icon"
-              aria-label="Go to GitHub"
+              aria-label={t('contact.social-icons.github.aria-label')}
             >
               <IconSocialGithub />
             </a>
@@ -96,7 +99,7 @@ import IconSocialX from '@/components/icons/IconSocialX.astro'
               href="https://www.linkedin.com/in/abrahamgalue/"
               target="_blank"
               class="social-icon"
-              aria-label="Go to Linkedin"
+              aria-label={t('contact.social-icons.linkedin.aria-label')}
             >
               <IconSocialLinkedin />
             </a>
@@ -104,7 +107,7 @@ import IconSocialX from '@/components/icons/IconSocialX.astro'
               href="https://x.com/abrahamGaluee/"
               target="_blank"
               class="social-icon"
-              aria-label="Go to X"
+              aria-label={t('contact.social-icons.x.aria-label')}
             >
               <IconSocialX />
             </a>

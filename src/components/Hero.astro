@@ -1,6 +1,10 @@
 ---
+import { getLangFromUrl, useTranslations } from '@/i18n/utils'
 import { Image } from 'astro:assets'
 import profileImg from '@/images/profile.jpg'
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
 ---
 
 <section class="hero">
@@ -9,16 +13,16 @@ import profileImg from '@/images/profile.jpg'
     <div class="hero-content">
       <div class="hero-text">
         <div>
-          <div class="badge">Ingeniero en Informática</div>
+          <div class="badge">{t('hero.badge')}</div>
         </div>
-        <h1>Hola, soy <span class="text-primary">Abraham Galue</span></h1>
-        <p>
-          Creando experiencias digitales únicas y funcionales con pasión por el
-          detalle y la innovación.
-        </p>
+        <h1>
+          {t('hero.greeting')}
+          <span class="text-primary">{t('name')}</span>
+        </h1>
+        <p>{t('hero.description')}</p>
         <div class="hero-buttons">
-          <a href="/cv/es.pdf" target="_blank" class="btn btn-primary">
-            Descargar CV
+          <a href={`/cv/${lang}.pdf`} target="_blank" class="btn btn-primary">
+            {t('hero.downloadCv')}
             <svg class="icon" viewBox="0 0 24 24">
               <path d="M5 12h14m-7-7l7 7-7 7"></path>
             </svg>
@@ -27,7 +31,7 @@ import profileImg from '@/images/profile.jpg'
       </div>
       <div class="hero-image">
         <div class="profile-image">
-          <Image loading="eager" src={profileImg} alt="Abraham Galue" />
+          <Image loading="eager" src={profileImg} alt={t('name')} />
         </div>
       </div>
     </div>

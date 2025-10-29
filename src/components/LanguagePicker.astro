@@ -1,0 +1,86 @@
+---
+import IconChevronDown from '@/components/icons/IconChevronDown.astro'
+import { languages } from '@/i18n/ui'
+import { getLangFromUrl, useTranslations } from '@/i18n/utils'
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
+---
+
+<div class="language-picker" aria-label={t('nav.language-picker.aria-label')}>
+  <select
+    class="select"
+    name="language-selector"
+    aria-label={t('nav.language-select.aria-label')}
+  >
+    {
+      Object.entries(languages).map(([code, label]) => (
+        <option value={`/${code}/`} selected={code === lang}>
+          {label}
+        </option>
+      ))
+    }
+  </select>
+  <IconChevronDown />
+</div>
+
+<style>
+  .language-picker {
+    display: inline-block;
+    position: relative;
+  }
+
+  .language-picker .select {
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
+    text-overflow: ellipsis;
+    width: 120px;
+  }
+
+  :global(.mobile-lang .language-picker .select) {
+    background-color: var(--gray-100);
+    border-radius: 2px;
+    color: var(--gray-800);
+  }
+
+  :global(.mobile-lang .language-picker .select:focus) {
+    outline: solid 2px var(--gray-800);
+  }
+
+  :global(.header .language-picker) {
+    display: none;
+  }
+
+  @media screen and (width >= 768px) {
+    :global(.header .language-picker) {
+      color: var(--gray-300);
+      display: inline-block;
+    }
+
+    :global(.header .language-picker:has(.select:hover)),
+    :global(.header .language-picker:focus-within) {
+      color: var(--white);
+    }
+
+    :global(.header .language-picker .select) {
+      background-color: transparent;
+      color: var(--gray-300);
+    }
+
+    :global(.header .language-picker .select:hover),
+    :global(.header .language-picker .select:focus) {
+      color: var(--white);
+    }
+
+    :global(.header .language-picker .select:focus) {
+      outline: solid 2px var(--white);
+    }
+
+    :global(.header .language-picker .select option) {
+      background: var(--darker-blue-translucent);
+      color: var(--white);
+    }
+  }
+</style>

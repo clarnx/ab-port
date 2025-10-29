@@ -1,19 +1,21 @@
 ---
 import type { Project } from '@/types/projects'
-import projectsData from '@/data/projects.json'
 import ProjectCard from '@/components/ProjectCard.astro'
+import { getLangFromUrl, useTranslations } from '@/i18n/utils'
+import { getDataDictionary } from '@/i18n/dataDictionaries'
 
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
+
+const projectsData = await getDataDictionary(lang)
 const projects = projectsData.projects.slice(0, 6) as Project[]
 ---
 
 <section id="projects" class="dark-section">
   <div class="container">
     <div class="section-header">
-      <h2>Proyectos</h2>
-      <p>
-        Una selección de los proyectos más destacados en los que he trabajado
-        recientemente.
-      </p>
+      <h2>{t('projects.title')}</h2>
+      <p>{t('projects.desc')}</p>
     </div>
     <div class="projects-grid">
       {
